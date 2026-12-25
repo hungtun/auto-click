@@ -40,6 +40,7 @@ QSpinBox, QDoubleSpinBox, QComboBox { background: #161a20; border: 1px solid #46
 QSpinBox:disabled, QDoubleSpinBox:disabled, QComboBox:disabled, QCheckBox:disabled { color: #737c8d; }
 QComboBox QAbstractItemView { background: #161a20; selection-background-color: #3a6ea5; }
 QTableWidget { background: #181c23; border: 1px solid #3b4252; gridline-color: #2a303b; }
+QHeaderView, QTableCornerButton::section { background: #272c36; border: none; }
 QHeaderView::section { background: #272c36; border: none; padding: 5px; color: #a9b1c0; }
 """
 

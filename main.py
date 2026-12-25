@@ -2,16 +2,30 @@ import os
 import sys
 
 from PySide6.QtCore import QLocale, QStandardPaths
+from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import QApplication
 
 from autoclick.model import Config
 from autoclick.ui import Panel
 
 
+def dark_palette():
+    """Màu cố định, không phụ thuộc chế độ sáng/tối của hệ điều hành."""
+    palette = QPalette(QColor("#323948"), QColor("#1f232b"))
+    role = QPalette.ColorRole
+    for name, color in ((role.Base, "#161a20"), (role.Text, "#e6e9ef"),
+                        (role.WindowText, "#e6e9ef"), (role.ButtonText, "#e6e9ef"),
+                        (role.Highlight, "#3a6ea5"), (role.ToolTipBase, "#272c36"),
+                        (role.ToolTipText, "#e6e9ef")):
+        palette.setColor(name, QColor(color))
+    return palette
+
+
 def main():
     app = QApplication(sys.argv)
     app.setApplicationName("AutoClick")
     app.setStyle("Fusion")
+    app.setPalette(dark_palette())
     # Dấu thập phân luôn là "." để nhập 0.5 được trên Windows tiếng Việt.
     locale = QLocale(QLocale.Language.C)
     locale.setNumberOptions(QLocale.NumberOption.OmitGroupSeparator)
