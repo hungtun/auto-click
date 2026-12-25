@@ -18,6 +18,8 @@ def dark_palette():
                         (role.Highlight, "#3a6ea5"), (role.ToolTipBase, "#272c36"),
                         (role.ToolTipText, "#e6e9ef")):
         palette.setColor(name, QColor(color))
+    for name in (role.Text, role.WindowText, role.ButtonText):
+        palette.setColor(QPalette.ColorGroup.Disabled, name, QColor("#737c8d"))
     return palette
 
 

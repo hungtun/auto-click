@@ -35,9 +35,9 @@ QPushButton:disabled { color: #737c8d; background: #272c36; }
 #run:hover { background: #26a16b; }
 #run[running="true"] { background: #b93b46; border-color: #d4545f; }
 #small { padding: 3px 8px; }
-QSpinBox, QDoubleSpinBox, QComboBox { background: #161a20; border: 1px solid #465066;
+QComboBox { background: #161a20; border: 1px solid #465066;
   border-radius: 4px; padding: 3px 5px; min-height: 20px; selection-background-color: #3a6ea5; }
-QSpinBox:disabled, QDoubleSpinBox:disabled, QComboBox:disabled, QCheckBox:disabled { color: #737c8d; }
+QComboBox:disabled, QCheckBox:disabled { color: #737c8d; }
 QComboBox QAbstractItemView { background: #161a20; selection-background-color: #3a6ea5; }
 QTableWidget { background: #181c23; border: 1px solid #3b4252; gridline-color: #2a303b; }
 QHeaderView, QTableCornerButton::section { background: #272c36; border: none; }
@@ -206,7 +206,7 @@ class Panel(QFrame):
         root.addWidget(self.body)
 
         row = QHBoxLayout()
-        self.count = QSpinBox(minimum=0, maximum=MAX_POINTS)
+        self.count = QSpinBox(minimumHeight=28, minimum=0, maximum=MAX_POINTS)
         self.count.setKeyboardTracking(False)  # gõ "12" không bị hiểu là "1" giữa chừng
         self.count.valueChanged.connect(self.set_point_count)
         self.all_delay = self._seconds(0.5)
@@ -244,9 +244,9 @@ class Panel(QFrame):
             self.stop_mode.addItem(label, key)
         self.stop_mode.setCurrentIndex(self.stop_mode.findData(self.cfg.stop_mode))
         self.stop_mode.currentIndexChanged.connect(self._on_stop_mode)
-        self.rounds = QSpinBox(minimum=1, maximum=9999999, value=self.cfg.rounds, suffix=" vòng")
+        self.rounds = QSpinBox(minimumHeight=28, minimum=1, maximum=9999999, value=self.cfg.rounds, suffix=" vòng")
         self.rounds.valueChanged.connect(lambda v: self._set("rounds", v))
-        self.minutes = QDoubleSpinBox(decimals=1, minimum=0.1, maximum=99999, suffix=" phút")
+        self.minutes = QDoubleSpinBox(minimumHeight=28, decimals=1, minimum=0.1, maximum=99999, suffix=" phút")
         self.minutes.setValue(self.cfg.minutes)
         self.minutes.valueChanged.connect(lambda v: self._set("minutes", v))
         limit = QHBoxLayout()
@@ -274,7 +274,7 @@ class Panel(QFrame):
 
     @staticmethod
     def _seconds(value, maximum=86400):
-        box = QDoubleSpinBox(decimals=3, minimum=0, maximum=maximum, singleStep=0.1, suffix=" giây")
+        box = QDoubleSpinBox(minimumHeight=28, decimals=3, minimum=0, maximum=maximum, singleStep=0.1, suffix=" giây")
         box.setValue(value)
         return box
 
@@ -381,7 +381,7 @@ class Panel(QFrame):
 
     def _fill_row(self, i, p):
         def spin(attr, low, high):
-            box = QSpinBox(minimum=low, maximum=high, value=getattr(p, attr))
+            box = QSpinBox(minimumHeight=28, minimum=low, maximum=high, value=getattr(p, attr))
             box.setKeyboardTracking(False)
             box.valueChanged.connect(lambda v: self._edit_point(i, attr, v))
             return box
