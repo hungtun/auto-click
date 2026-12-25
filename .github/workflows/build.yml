@@ -1,0 +1,46 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write  # để đăng bản phát hành khi có tag
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt pyinstaller
+      - run: python -m unittest discover -s tests
+      - name: Click thật từ mã nguồn
+        run: python main.py --selftest
+        env:
+          AUTOCLICK_SHOT: panel.png
+      - run: pyinstaller --noconfirm --onefile --windowed --name AutoClick main.py
+      - name: Click thật từ file exe
+        run: |
+          $p = Start-Process dist/AutoClick.exe --selftest -PassThru
+          if (-not $p.WaitForExit(90000)) { $p.Kill(); throw "exe bị treo" }
+          if ($p.ExitCode -ne 0) { throw "exe selftest lỗi: $($p.ExitCode)" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AutoClick-windows
+          path: |
+            dist/AutoClick.exe
+            panel.png
+      - name: Đăng bản phát hành
+        if: startsWith(github.ref, 'refs/tags/')
+        run: gh release create $env:GITHUB_REF_NAME dist/AutoClick.exe --title "Auto Click $env:GITHUB_REF_NAME" --notes "Tải AutoClick.exe bên dưới rồi nhấp đúp để mở. Cách dùng xem README."
+        env:
+          GH_TOKEN: ${{ github.token }}
